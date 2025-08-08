@@ -6,12 +6,12 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 pt-20 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <div>
-            <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs text-amber-700">Europe-first AI jobs</span>
+            <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs text-amber-700">AI Only Jobs</span>
             <h1 className="mt-4 text-5xl md:text-6xl font-semibold leading-tight">
-              Find and hire for <span className="text-[color:var(--accent)]">AI roles</span> faster
+              Your premier destination for <span className="text-[color:var(--accent)]">AI careers</span>
             </h1>
             <p className="mt-4 text-lg text-[color:var(--muted)] max-w-prose">
-              Curated listings for ML, Data Science, MLOps, Research, Prompt Engineering, and more.
+              Discover the best AI and machine learning opportunities. Connect with top companies hiring AI talent worldwide.
             </p>
             <div className="mt-8 flex gap-3">
               <Link href="/jobs" className="btn-primary">Browse jobs</Link>

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Jobs Marketplace",
-  description: "AI jobs in Europe — ML, data science, MLOps, research, prompt engineering.",
+  title: "AI Only Jobs - Find Your Dream AI Career",
+  description: "Discover the best AI and machine learning job opportunities. Connect with top companies hiring AI talent worldwide.",
 };
 
 export default function RootLayout({
