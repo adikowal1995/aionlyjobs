@@ -2,7 +2,12 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #ffffff;
+  --foreground: #0f172a; /* slate-900 */
+  --muted: #64748b; /* slate-500 */
+  --accent: #f59e0b; /* amber-500 */
+  --accent-strong: #f97316; /* orange-500 */
+  --ring: rgba(245, 158, 11, 0.35);
 }
 
 @theme inline {
@@ -14,13 +19,34 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --surface: #ffffff;
+    --foreground: #0f172a;
+    --muted: #64748b;
+    --accent: #f59e0b;
+    --accent-strong: #f97316;
+    --ring: rgba(245, 158, 11, 0.35);
   }
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(1000px 600px at 10% -10%, #fff7ed, transparent 40%),
+    radial-gradient(800px 500px at 90% -10%, #fffbeb, transparent 35%),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-md px-4 py-2 bg-[color:var(--accent)] text-white font-medium shadow-sm hover:bg-[color:var(--accent-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--ring)];
+}
+
+.btn-outline {
+  @apply inline-flex items-center gap-2 rounded-md px-4 py-2 border border-slate-200 text-[color:var(--foreground)] hover:border-slate-300 bg-white;
+}
+
+.card {
+  @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+}
+
+.muted { color: var(--muted); }

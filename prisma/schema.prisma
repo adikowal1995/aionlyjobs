@@ -1,0 +1,119 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum JobStatus {
+  DRAFT
+  PENDING
+  PUBLISHED
+  REJECTED
+  EXPIRED
+  ARCHIVED
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  FREELANCE
+  INTERNSHIP
+  TEMPORARY
+}
+
+enum LocationType {
+  REMOTE
+  HYBRID
+  ONSITE
+}
+
+enum Seniority {
+  JUNIOR
+  MID
+  SENIOR
+  LEAD
+  STAFF
+  PRINCIPAL
+  MANAGER
+  DIRECTOR
+}
+
+enum AdminRole {
+  ADMIN
+  MODERATOR
+}
+
+enum NewsletterStatus {
+  PENDING
+  CONFIRMED
+  UNSUBSCRIBED
+}
+
+model Job {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  title            String
+  description      String
+  aiDomain         String?
+  skillsCsv        String?       // comma-separated list for SQLite; migrate to relation or JSON later
+  seniority        Seniority?
+  employmentType   EmploymentType
+  locationType     LocationType
+  city             String?
+  country          String?
+  salaryCurrency   String?
+  salaryMin        Int?
+  salaryMax        Int?
+  applicationEmail String
+  companyName      String
+  companyWebsite   String?
+  contactName      String?
+  contactEmail     String?
+  status           JobStatus     @default(PENDING)
+  publishedAt      DateTime?
+  expiresAt        DateTime?
+  extensionCount   Int           @default(0)
+  views            Int           @default(0)
+  applies          Int           @default(0)
+  verifiedDomain   Boolean?      @default(false)
+  verifiedProfile  Boolean?      @default(false)
+  manualPinged     Boolean?      @default(false)
+  moderationNotes  String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  role         AdminRole @default(ADMIN)
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+}
+
+model NewsletterSubscriber {
+  id            String           @id @default(cuid())
+  email         String           @unique
+  status        NewsletterStatus @default(PENDING)
+  token         String           @unique
+  segmentsCsv   String?          // comma-separated list for SQLite
+  role          String?
+  seniority     String?
+  location      String?
+  interests     String?
+  consentAt     DateTime?
+  consentIp     String?
+  policyVersion String?
+  createdAt     DateTime         @default(now())
+  confirmedAt   DateTime?
+  unsubscribedAt DateTime?
+}
